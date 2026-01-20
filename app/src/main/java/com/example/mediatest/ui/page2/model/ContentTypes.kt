@@ -1,13 +1,8 @@
 package com.example.mediatest.ui.page2.model
 
 enum class ContentType {
-
     TEXT,
-    
-
     IMAGE,
-    
-
     VIDEO
 }
 

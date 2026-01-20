@@ -1,4 +1,5 @@
 package com.example.mediatest.ui.activity;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -45,7 +46,9 @@ import retrofit2.Response;
 import com.example.mediatest.network.response.PexelsResponse;
 import com.example.mediatest.network.response.PexelsResponse.PhotoResult;
 import com.example.mediatest.network.response.PexelsResponse.Src;
+
 public class PhotoListActivity extends AppCompatActivity {
+
     private RecyclerView recyclerView;
     private PhotoAdapter photoAdapter;
     private GallerySelectionAdapter galleryAdapter;
@@ -55,6 +58,7 @@ public class PhotoListActivity extends AppCompatActivity {
     private static final int PERMISSION_REQUEST_CODE = 100;
     private static final String API_KEY = "your_api_key_here";
     private boolean isLoading = false;
+
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -78,7 +82,7 @@ public class PhotoListActivity extends AppCompatActivity {
             progressBar.setVisibility(View.VISIBLE);
             setupGallerySelectionListeners();
             checkPermissionAndLoadGallery();
-        }else{
+        } else {
             recyclerView = findViewById(R.id.recyclerView);
             photoResultList = new ArrayList<>();
             photoAdapter = new PhotoAdapter(this, photoResultList);
@@ -108,6 +112,7 @@ public class PhotoListActivity extends AppCompatActivity {
                     hideSelectionBar();
                 }
             }
+
             @Override
             public void onPhotoSelected(PexelsResponse.PhotoResult photoResult) {
                 returnSelectedPhoto(photoResult);
@@ -137,12 +142,10 @@ public class PhotoListActivity extends AppCompatActivity {
             Intent resultIntent = new Intent();
             ArrayList<String> selectedUris = new ArrayList<>();
             ArrayList<Integer> selectedIds = new ArrayList<>();
-            
             for (PexelsResponse.PhotoResult photo : selectedPhotos) {
                 selectedUris.add(photo.getSrc().getOriginal());
                 selectedIds.add(photo.getId());
             }
-            
             resultIntent.putStringArrayListExtra("selected_photo_uris", selectedUris);
             resultIntent.putIntegerArrayListExtra("selected_photo_ids", selectedIds);
             setResult(RESULT_OK, resultIntent);
@@ -157,7 +160,7 @@ public class PhotoListActivity extends AppCompatActivity {
         } else {
             permission = Manifest.permission.READ_EXTERNAL_STORAGE;
         }
-        if (ContextCompat.checkSelfPermission(this, permission) 
+        if (ContextCompat.checkSelfPermission(this, permission)
                 == PackageManager.PERMISSION_GRANTED) {
             loadPhotosFromGallery();
         } else {
@@ -166,8 +169,8 @@ public class PhotoListActivity extends AppCompatActivity {
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, 
-                                         @NonNull int[] grantResults) {
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
+            @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == PERMISSION_REQUEST_CODE) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
@@ -178,13 +181,14 @@ public class PhotoListActivity extends AppCompatActivity {
             }
         }
     }
+
     private void loadPhotosFromGallery() {
         new Thread(() -> {
             Uri collection = MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
             String[] projection = {
-                    MediaStore.Images.Media._ID,
-                    MediaStore.Images.Media.DATA,
-                    MediaStore.Images.Media.DISPLAY_NAME
+                MediaStore.Images.Media._ID,
+                MediaStore.Images.Media.DATA,
+                MediaStore.Images.Media.DISPLAY_NAME
             };
             String sortOrder = MediaStore.Images.Media.DATE_ADDED + " DESC";
             try (Cursor cursor = getContentResolver().query(
@@ -236,6 +240,7 @@ public class PhotoListActivity extends AppCompatActivity {
             }
         }).start();
     }
+
     private void loadPhotosFromAssets() {
         try {
             InputStream inputStream = getAssets().open("photos_data.json");
@@ -277,10 +282,10 @@ public class PhotoListActivity extends AppCompatActivity {
                 photoAdapter.notifyItemRangeInserted(startPosition, newPhotoResults.size());
             }
         } catch (IOException | JSONException e) {
-            Log.e("PhotoListActivity", "Error loading photos from assets", e);
             showToast("加载本地照片失败");
         }
     }
+
     private void fetchPhotos(String query, int perPage, int page) {
         PexelsApiService pexelsApiService = PexelsApiClient.getPexelsApi();
         Call<PexelsResponse> call = pexelsApiService.searchPhotos(API_KEY, query, perPage, page);
@@ -304,21 +309,22 @@ public class PhotoListActivity extends AppCompatActivity {
                         }
                     }
                 } else {
-                    Log.e("PhotoListActivity", "Response unsuccessful");
                     showToast("无法加载照片");
                 }
             }
+
             @Override
             public void onFailure(Call<PexelsResponse> call, Throwable t) {
                 progressBar.setVisibility(View.GONE);
-                Log.e("PhotoListActivity", "API call failed: " + t.getMessage());
                 showToast("加载失败，请重试");
             }
         });
     }
+
     private void showToast(String message) {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         if (isGalleryMode && galleryAdapter != null && galleryAdapter.getSelectedPhotos().size() > 0) {
@@ -327,6 +333,7 @@ public class PhotoListActivity extends AppCompatActivity {
         }
         return super.onCreateOptionsMenu(menu);
     }
+
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();

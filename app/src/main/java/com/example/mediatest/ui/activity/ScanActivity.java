@@ -1,4 +1,5 @@
 package com.example.mediatest.ui.activity;
+
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -31,6 +32,7 @@ import java.util.concurrent.ExecutionException;
 
 @ExperimentalGetImage
 public class ScanActivity extends AppCompatActivity {
+
     private static final int REQUEST_CODE_PERMISSIONS = 10;
     private static final String[] REQUIRED_PERMISSIONS = new String[]{Manifest.permission.CAMERA};
     private ProcessCameraProvider cameraProvider;
@@ -40,6 +42,7 @@ public class ScanActivity extends AppCompatActivity {
     private Uri imageUri;
     private String scannedUrl;
     private boolean isCameraActive = true;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -50,9 +53,7 @@ public class ScanActivity extends AppCompatActivity {
             ActivityCompat.requestPermissions(this, REQUIRED_PERMISSIONS, REQUEST_CODE_PERMISSIONS);
         }
     }
-    /**
-     * 启动相机并配置预览、图像分析和拍照功能
-     */
+
     private void startCamera() {
         ListenableFuture<ProcessCameraProvider> cameraProviderFuture = ProcessCameraProvider.getInstance(this);
         cameraProviderFuture.addListener(() -> {
@@ -74,9 +75,7 @@ public class ScanActivity extends AppCompatActivity {
                                     if (!barcodes.isEmpty() && isCameraActive) {
                                         Barcode barcode = barcodes.get(0);
                                         scannedUrl = barcode.getRawValue();
-                                        Log.d("ScanActivityQHT", "NUM = " + barcodes.size());
                                         if (scannedUrl != null && scannedUrl.startsWith("http")) {
-                                            Log.d("ScanActivity", "Scanned URL: " + scannedUrl);
                                             isCameraActive = false;
                                             openScannedUrl(scannedUrl);
                                         } else {
@@ -86,11 +85,9 @@ public class ScanActivity extends AppCompatActivity {
                                     image.close();
                                 })
                                 .addOnFailureListener(e -> {
-                                    Log.e("ScanActivity", "QR code scan failed", e);
                                     image.close();
                                 });
                     } catch (Exception e) {
-                        Log.e("ScanActivity", "Error processing image", e);
                         image.close();
                     }
                 });
@@ -98,25 +95,26 @@ public class ScanActivity extends AppCompatActivity {
                 cameraProvider.unbindAll();
                 cameraProvider.bindToLifecycle(this, cameraSelector, preview, imageAnalysis, imageCapture);
             } catch (ExecutionException | InterruptedException e) {
-                Log.e("ScanActivity", "Camera initialization failed", e);
             }
         }, ContextCompat.getMainExecutor(this));
     }
+
     private void openScannedUrl(String url) {
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
         startActivity(intent);
         finish();
     }
+
     private File getOutputDirectory() {
         File mediaDir = getFilesDir();
         File appDir = new File(mediaDir, "CameraX");
         if (!appDir.exists()) {
             if (!appDir.mkdirs()) {
-                Log.e("CameraXApp", "Failed to create directory: " + appDir.getAbsolutePath());
             }
         }
         return appDir;
     }
+
     private boolean allPermissionsGranted() {
         for (String permission : REQUIRED_PERMISSIONS) {
             if (ContextCompat.checkSelfPermission(this, permission) != PackageManager.PERMISSION_GRANTED) {
@@ -125,6 +123,7 @@ public class ScanActivity extends AppCompatActivity {
         }
         return true;
     }
+
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
@@ -137,11 +136,13 @@ public class ScanActivity extends AppCompatActivity {
             }
         }
     }
+
     @Override
     protected void onPause() {
         super.onPause();
         isCameraActive = false;
     }
+
     @Override
     protected void onResume() {
         super.onResume();

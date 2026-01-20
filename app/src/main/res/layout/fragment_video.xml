@@ -1,0 +1,150 @@
+<!-- fragment_video.xml -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:custom="http://schemas.android.com/apk/res-auto">
+
+    <!-- ExoPlayer的PlayerView，用来显示视频 -->
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/playerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        app:use_controller="false">
+
+        <com.example.mediatest.ui.view.VideoProgressBar
+            android:id="@+id/vpb"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:paddingStart="12dp"
+            android:paddingTop="120dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp" />
+    </androidx.media3.ui.PlayerView>
+        
+    <!-- 视频中间的暂停标识 -->
+    <FrameLayout
+        android:id="@+id/pause_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:background="@android:color/transparent">
+        
+        <!-- 暂停图标 -->
+        <ImageView
+            android:id="@+id/pause_icon"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@drawable/ic_pause"
+            android:visibility="gone"
+            android:layout_gravity="center"
+            android:contentDescription="暂停图标"/>
+    </FrameLayout>
+
+
+    <!-- 作者信息和描述 -->
+    <LinearLayout
+        android:id="@+id/author_description_layout"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:paddingStart="12dp"
+        android:paddingEnd="72dp"
+        android:paddingBottom="50dp"
+        android:layout_marginBottom="0dp"
+        android:background="@android:color/transparent">
+
+        <!-- 作者信息部分 -->
+        <TextView
+            android:id="@+id/author_info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="作者：用户名"
+            android:textColor="@android:color/white"
+            android:textSize="16sp"
+            android:padding="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:textStyle="bold" />
+
+        <!-- 视频描述部分 -->
+        <TextView
+            android:id="@+id/video_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:text="视频相关的描述内容，最多展示两行视频描述内容，最多展示两行视频描述内容，最多展示两行视频描述内容，最多展示两行视频描述内容，最多展示两行视频描述内容，最多展示两行视频描述内容，最多展示两行"
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            android:padding="6dp" />
+    </LinearLayout>
+
+    <!-- 进度条单独放在底部 -->
+
+    <LinearLayout
+        android:id="@+id/action_icons_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="bottom"
+        android:layout_gravity="end"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="100dp">
+
+        <!-- 作者头像 -->
+        <ImageView
+            android:id="@+id/author_avatar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/image3"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/circle_white_border"
+            android:scaleType="centerCrop"
+            android:layout_gravity="center"
+            android:contentDescription="作者头像" />
+
+        <!-- 点赞图标（红心） -->
+        <ImageView
+            android:id="@+id/like_icon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_like_heart"
+            android:layout_marginBottom="16dp"
+            android:contentDescription="点赞" />
+
+        <!-- 评论图标（信息） -->
+        <ImageView
+            android:id="@+id/comment_icon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginBottom="16dp"
+            android:contentDescription="评论"
+            android:src="@drawable/ic_comment_message" />
+
+        <!-- 收藏图标（五角星） -->
+        <ImageView
+            android:id="@+id/favorite_icon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_favorite_star"
+            android:layout_marginBottom="16dp"
+            android:contentDescription="收藏" />
+
+        <!-- 转发图标 -->
+        <ImageView
+            android:id="@+id/share_icon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginBottom="16dp"
+            android:contentDescription="转发"
+            android:src="@drawable/ic_share"/>
+    </LinearLayout>
+
+</FrameLayout>

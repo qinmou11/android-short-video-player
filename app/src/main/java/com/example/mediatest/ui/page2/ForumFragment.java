@@ -1,4 +1,5 @@
 package com.example.mediatest.ui.page2;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -25,7 +26,9 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
 public class ForumFragment extends Fragment {
+
     private RecyclerView recyclerView;
     private ForumAdapter adapter;
     private List<ForumItem> itemList;
@@ -35,6 +38,7 @@ public class ForumFragment extends Fragment {
     private List<ContentData> textContents;
     private List<ContentData> videoContents;
     private boolean isLoading = false;
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -61,7 +65,9 @@ public class ForumFragment extends Fragment {
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
                 super.onScrolled(recyclerView, dx, dy);
                 LinearLayoutManager layoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
-                if (layoutManager == null) return;
+                if (layoutManager == null) {
+                    return;
+                }
                 int totalItemCount = layoutManager.getItemCount();
                 int lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition();
                 if (!isLoading && lastVisibleItemPosition + 1 >= totalItemCount) {
@@ -72,6 +78,7 @@ public class ForumFragment extends Fragment {
         loadInitialData();
         return view;
     }
+
     private void initContentData() {
         try {
             imageContents.add(new ContentData(getString(R.string.forum_image_title_1), ""));
@@ -91,6 +98,7 @@ public class ForumFragment extends Fragment {
             e.printStackTrace();
         }
     }
+
     private void loadUrlsFromAssets(String fileName) {
         try {
             AssetManager assetManager = requireContext().getAssets();
@@ -111,21 +119,29 @@ public class ForumFragment extends Fragment {
             e.printStackTrace();
         }
     }
+
     private String getRandomUrl() {
-        if (urlList.isEmpty()) return "";
+        if (urlList.isEmpty()) {
+            return "";
+        }
         Random random = new Random();
         return urlList.get(random.nextInt(urlList.size()));
     }
+
     private String getRandomVideoUrl() {
-        if (videoUrlList.isEmpty()) return "";
+        if (videoUrlList.isEmpty()) {
+            return "";
+        }
         Random random = new Random();
         return videoUrlList.get(random.nextInt(videoUrlList.size()));
     }
+
     private void loadInitialData() {
         List<ForumItem> initialData = generateMockData(10);
         itemList.addAll(initialData);
         adapter.notifyDataSetChanged();
     }
+
     private void loadMoreData() {
         isLoading = true;
         recyclerView.postDelayed(() -> {
@@ -135,6 +151,7 @@ public class ForumFragment extends Fragment {
             isLoading = false;
         }, 1000);
     }
+
     private List<ForumItem> generateMockData(int count) {
         List<ForumItem> data = new ArrayList<>();
         Random random = new Random();

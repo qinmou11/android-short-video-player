@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.activity.LoginActivity"
+
+    android:background="#F3F2F8"
+    android:orientation="vertical">
+
+    <!-- 顶部图片 -->
+    <ImageView
+        android:id="@+id/top_image"
+        android:layout_width="wrap_content"
+        android:layout_height="172dp"
+        android:src="@drawable/login_activity_top" />
+    <!-- 中间登录框 -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="30dp"
+        android:layout_marginTop="16dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="手机号验证码登录\n短信验证后自动登录"
+            android:textColor="@color/black" />
+
+        <View
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"/>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:src="@drawable/login_phone" />
+
+            <EditText
+                android:id="@+id/et_input_phoneNum"
+                android:layout_width="220dp"
+                android:layout_height="50dp"
+                android:background="@android:color/transparent"
+                android:hint="手机号码"
+                android:padding="10dp"
+                android:textColor="@android:color/black"
+                android:textColorHint="#B6B6B6" />
+
+        </LinearLayout>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="#D3D3D3" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_icon"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:src="@drawable/login_code" />
+
+            <EditText
+                android:id="@+id/et_input_password"
+                android:layout_width="220dp"
+                android:layout_height="50dp"
+                android:background="@android:color/transparent"
+                android:hint="短信验证码"
+                android:padding="10dp"
+                android:textColor="@android:color/black"
+                android:textColorHint="#B6B6B6" />
+
+            <TextView
+                android:id="@+id/tv_action_yzCode"
+                android:layout_width="100dp"
+                android:layout_height="50dp"
+                android:text="  发送验证码"
+                android:textColor="@color/black" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="#D3D3D3" />
+
+        <View
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"/>
+
+        <CheckBox
+            android:id="@+id/agreement_checkbox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="我已阅读并同意《用户服务协议》和《隐私政策》"
+            android:textSize="12sp"
+            android:textColor="@color/black" />
+
+        <Button
+            android:id="@+id/login_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="登录" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="5dp"
+            android:text="密码登录"
+            android:textColor="@color/black" />
+
+    </LinearLayout>
+
+
+
+    <View
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"/>
+    <!-- 底部复合类型 -->
+    <include
+        android:id="@+id/sub_layout"
+        layout="@layout/layout_loginway"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:layout_marginTop="10dp"/>
+</LinearLayout>
+

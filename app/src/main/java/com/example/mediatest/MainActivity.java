@@ -1,4 +1,5 @@
 package com.example.mediatest;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Intent;
@@ -33,7 +34,6 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.media3.common.util.UnstableApi;
-
 import com.bumptech.glide.Glide;
 import com.example.mediatest.ui.activity.CameraActivity;
 import com.example.mediatest.ui.activity.LoginActivity;
@@ -56,8 +56,10 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+
 @RequiresApi(api = Build.VERSION_CODES.TIRAMISU)
 public class MainActivity extends AppCompatActivity implements RadioGroup.OnCheckedChangeListener {
+
     private RadioGroup rg_tab_bar;
     private RadioButton rb_main;
     private RadioButton rb_home;
@@ -76,18 +78,19 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
     private boolean isDrawerInitialized = false;
     private boolean isRightDrawerInitialized = false;
     private View mainContent;
-    private final String[] requiredPermissions = new String[] {
-            Manifest.permission.ACCESS_FINE_LOCATION,
-            Manifest.permission.ACCESS_COARSE_LOCATION,
-            Manifest.permission.READ_EXTERNAL_STORAGE,
-            Manifest.permission.WRITE_EXTERNAL_STORAGE,
-            Manifest.permission.CAMERA,
-            Manifest.permission.INTERNET,
-            Manifest.permission.READ_PHONE_STATE,
-            Manifest.permission.POST_NOTIFICATIONS,
-            Manifest.permission.ACCESS_BACKGROUND_LOCATION
+    private final String[] requiredPermissions = new String[]{
+        Manifest.permission.ACCESS_FINE_LOCATION,
+        Manifest.permission.ACCESS_COARSE_LOCATION,
+        Manifest.permission.READ_EXTERNAL_STORAGE,
+        Manifest.permission.WRITE_EXTERNAL_STORAGE,
+        Manifest.permission.CAMERA,
+        Manifest.permission.INTERNET,
+        Manifest.permission.READ_PHONE_STATE,
+        Manifest.permission.POST_NOTIFICATIONS,
+        Manifest.permission.ACCESS_BACKGROUND_LOCATION
     };
     private static final int PERMISSION_REQUEST_CODE = 1001;
+
     @Override
     @SuppressLint("MissingInflatedId")
     @UnstableApi
@@ -95,18 +98,14 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
         setTheme(R.style.Theme_MediaTest);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        
         fManager = getSupportFragmentManager();
-        
         if (savedInstanceState != null) {
             fg1 = (MainFragment) fManager.findFragmentByTag("fg1");
             fg2 = (ForumFragment) fManager.findFragmentByTag("fg2");
             fg3 = (FriendFragment) fManager.findFragmentByTag("fg3");
             fg4 = (HomeFragment) fManager.findFragmentByTag("fg4");
         }
-        
         drawerLayout = findViewById(R.id.drawer_layout);
-        
         rg_tab_bar = findViewById(R.id.rg_tab_bar);
         rg_tab_bar.setOnCheckedChangeListener(this);
         rb_main = findViewById(R.id.rb_main);
@@ -126,6 +125,7 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
         initializeRightDrawer();
         requestPermissions();
     }
+
     private void requestPermissions() {
         boolean allPermissionsGranted = true;
         for (String permission : requiredPermissions) {
@@ -140,6 +140,7 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
             Toast.makeText(this, "所有权限已授予", Toast.LENGTH_SHORT).show();
         }
     }
+
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
@@ -158,6 +159,7 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
             }
         }
     }
+
     private void onPermissionsDenied(String[] permissions, int[] grantResults) {
         StringBuilder deniedPermissions = new StringBuilder();
         for (int i = 0; i < permissions.length; i++) {
@@ -167,10 +169,10 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
         }
         Toast.makeText(this, "权限被拒绝: " + deniedPermissions.toString(), Toast.LENGTH_LONG).show();
     }
+
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
         drawerLayout.closeDrawers();
         if (item.getItemId() == R.id.nav_home) {
-            // 切换到 fg_home 页面
             FragmentTransaction fTransaction = fManager.beginTransaction();
             hideAllFragment(fTransaction);
             if (fg4 == null) {
@@ -198,19 +200,17 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
     }
 
     private void initializeDrawer() {
-        if (isDrawerInitialized) return;
-        
+        if (isDrawerInitialized) {
+            return;
+        }
         isDrawerInitialized = true;
-        
         mainContent = findViewById(R.id.main_content);
-        
         FrameLayout navContainer = findViewById(R.id.nav_view_container);
         if (navigationView == null) {
             navigationView = new NavigationView(this);
             navigationView.setId(View.generateViewId());
             navigationView.inflateHeaderView(R.layout.nav_header);
             navigationView.inflateMenu(R.menu.drawer_menu);
-            
             ViewGroup.LayoutParams existingParams = navContainer.getLayoutParams();
             DrawerLayout.LayoutParams containerParams;
             if (existingParams instanceof DrawerLayout.LayoutParams) {
@@ -224,16 +224,13 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
                 );
             }
             navContainer.setLayoutParams(containerParams);
-            
             FrameLayout.LayoutParams navParams = new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
             );
             navigationView.setLayoutParams(navParams);
-            
             navContainer.addView(navigationView);
         }
-        
         toggle = new ActionBarDrawerToggle(this, drawerLayout, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
         drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
@@ -241,28 +238,28 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
         drawerLayout.addDrawerListener(new DrawerLayout.DrawerListener() {
             @Override
             public void onDrawerSlide(@NonNull View drawerView, float slideOffset) {
-                // 获取滑栏的布局参数，判断是左侧还是右侧滑栏
                 DrawerLayout.LayoutParams params = (DrawerLayout.LayoutParams) drawerView.getLayoutParams();
                 if (params.gravity == GravityCompat.START) {
-                    // 左侧滑栏滑动时移动 mainContent
                     mainContent.setTranslationX(drawerView.getWidth() * slideOffset);
                 } else if (params.gravity == GravityCompat.END) {
-                    // 右侧滑栏滑动时，主页慢慢退出（效果参考左边侧滑栏）
                     mainContent.setTranslationX(-drawerView.getWidth() * slideOffset);
-                    // 添加透明度效果，使主页逐渐淡出
                     mainContent.setAlpha(1f - slideOffset * 0.7f);
                 }
             }
+
             @Override
-            public void onDrawerOpened(@NonNull View drawerView) {}
+            public void onDrawerOpened(@NonNull View drawerView) {
+            }
+
             @Override
             public void onDrawerClosed(@NonNull View drawerView) {
-                // 重置 mainContent 位置和透明度
                 mainContent.setTranslationX(0);
                 mainContent.setAlpha(1f);
             }
+
             @Override
-            public void onDrawerStateChanged(int newState) {}
+            public void onDrawerStateChanged(int newState) {
+            }
         });
         View headerView = navigationView.getHeaderView(0);
         weatherText = headerView.findViewById(R.id.nav_header_weather);
@@ -278,7 +275,6 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
             startActivity(intent);
         });
     }
-    
     private View rightUserLayout;
     private ImageView ivOtherAvatar;
     private TextView tvOtherUsername;
@@ -292,16 +288,14 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
     private Button btnMessage;
     private ImageView ivOtherBackground;
     private RecyclerView rvOtherUserPosts;
+
     private void initializeRightDrawer() {
-        if (isRightDrawerInitialized) return;
-        
+        if (isRightDrawerInitialized) {
+            return;
+        }
         isRightDrawerInitialized = true;
-        
         mainContent = findViewById(R.id.main_content);
-        
         FrameLayout rightNavContainer = findViewById(R.id.right_nav_view_container);
-        
-        // 设置右侧滑栏为全屏宽度
         ViewGroup.LayoutParams existingParams = rightNavContainer.getLayoutParams();
         DrawerLayout.LayoutParams containerParams;
         int screenWidth = getResources().getDisplayMetrics().widthPixels;
@@ -316,22 +310,14 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
             );
         }
         rightNavContainer.setLayoutParams(containerParams);
-        
-        // 清空右侧滑栏容器
         rightNavContainer.removeAllViews();
-        
-        // 加载 fg_other_user.xml 布局
         LayoutInflater inflater = LayoutInflater.from(this);
         rightUserLayout = inflater.inflate(R.layout.fg_other_user, null, false);
-        
-        // 确保右侧滑栏全屏
         FrameLayout.LayoutParams userLayoutParams = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
         );
         rightUserLayout.setLayoutParams(userLayoutParams);
-        
-        // 初始化布局元素
         ivOtherBackground = rightUserLayout.findViewById(R.id.iv_background);
         ivOtherAvatar = rightUserLayout.findViewById(R.id.iv_avatar);
         tvOtherUsername = rightUserLayout.findViewById(R.id.tv_username);
@@ -344,22 +330,15 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
         btnFollow = rightUserLayout.findViewById(R.id.btn_follow);
         btnMessage = rightUserLayout.findViewById(R.id.btn_message);
         rvOtherUserPosts = rightUserLayout.findViewById(R.id.recycler_view_cards);
-        
-        // 初始化 RecyclerView
         if (rvOtherUserPosts != null) {
             GridLayoutManager layoutManager = new GridLayoutManager(this, 3);
             rvOtherUserPosts.setLayoutManager(layoutManager);
         }
-        
-        // 确保右侧滑栏容器的布局参数正确
         rightNavContainer.removeAllViews();
-        // 确保 rightUserLayout 没有父视图
         if (rightUserLayout.getParent() != null) {
             ((ViewGroup) rightUserLayout.getParent()).removeView(rightUserLayout);
         }
         rightNavContainer.addView(rightUserLayout);
-        
-        // 设置关注按钮点击事件
         btnFollow.setOnClickListener(v -> {
             String text = btnFollow.getText().toString();
             if (text.equals("关注")) {
@@ -372,12 +351,11 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
                 Toast.makeText(MainActivity.this, "取消关注", Toast.LENGTH_SHORT).show();
             }
         });
-        
-        // 设置发消息按钮点击事件
         btnMessage.setOnClickListener(v -> {
             Toast.makeText(MainActivity.this, "发消息功能", Toast.LENGTH_SHORT).show();
         });
     }
+
     public void openDrawer() {
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START);
@@ -386,35 +364,27 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
             drawerLayout.openDrawer(GravityCompat.START);
         }
     }
-    
+
     public void openRightDrawer(String videoUrl) {
         if (drawerLayout.isDrawerOpen(GravityCompat.END)) {
             drawerLayout.closeDrawer(GravityCompat.END);
         } else {
             initializeRightDrawer();
-            // 根据视频URL更新右侧滑栏的用户数据
             updateRightUserLayout(videoUrl);
             drawerLayout.openDrawer(GravityCompat.END);
         }
     }
-    
     private OtherUserLoader otherUserLoader;
-    
+
     private void updateRightUserLayout(String videoUrl) {
-        if (rightUserLayout == null) return;
-        
-        // 初始化 OtherUserLoader
+        if (rightUserLayout == null) {
+            return;
+        }
         if (otherUserLoader == null) {
             otherUserLoader = OtherUserLoader.getInstance(this);
         }
-        
-        // 加载图片URLs
         otherUserLoader.loadImageUrls();
-        
-        // 获取或生成用户数据
         OtherUserModel userModel = otherUserLoader.getUserData(videoUrl);
-        
-        // 更新布局元素
         if (tvOtherUsername != null) {
             tvOtherUsername.setText(userModel.getUsername());
         }
@@ -439,22 +409,17 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
         if (btnFollow != null) {
             btnFollow.setText(userModel.isFollowing() ? "已关注" : "关注");
         }
-        
-        // 更新图片
         if (ivOtherAvatar != null) {
             otherUserLoader.loadUserAvatar(userModel, ivOtherAvatar);
         }
         if (ivOtherBackground != null) {
             otherUserLoader.loadUserBackground(userModel, ivOtherBackground);
         }
-        
-        // 设置 RecyclerView 适配器
         if (rvOtherUserPosts != null) {
             HomeOtherAdapter adapter = new HomeOtherAdapter(this);
             rvOtherUserPosts.setAdapter(adapter);
         }
     }
-    
 
     @Override
     @UnstableApi
@@ -505,13 +470,23 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
         }
         fTransaction.commit();
     }
+
     @UnstableApi
     private void hideAllFragment(FragmentTransaction fragmentTransaction) {
-        if (fg1 != null) fragmentTransaction.hide(fg1);
-        if (fg2 != null) fragmentTransaction.hide(fg2);
-        if (fg3 != null) fragmentTransaction.hide(fg3);
-        if (fg4 != null) fragmentTransaction.hide(fg4);
+        if (fg1 != null) {
+            fragmentTransaction.hide(fg1);
+        }
+        if (fg2 != null) {
+            fragmentTransaction.hide(fg2);
+        }
+        if (fg3 != null) {
+            fragmentTransaction.hide(fg3);
+        }
+        if (fg4 != null) {
+            fragmentTransaction.hide(fg4);
+        }
     }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -526,6 +501,7 @@ public class MainActivity extends AppCompatActivity implements RadioGroup.OnChec
             }
         }
     }
+
     @Override
     public void onDestroy() {
         super.onDestroy();

@@ -7,9 +7,12 @@ import android.webkit.WebViewClient;
 import androidx.appcompat.widget.Toolbar;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.mediatest.R;
+
 public class WebViewActivity extends AppCompatActivity {
+
     private WebView webView;
     private String url;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -26,6 +29,7 @@ public class WebViewActivity extends AppCompatActivity {
             webView.loadUrl(url);
         }
     }
+
     @Override
     public void onBackPressed() {
         if (webView.canGoBack()) {

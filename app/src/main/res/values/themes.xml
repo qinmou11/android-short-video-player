@@ -1,0 +1,20 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.MediaTest" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    </style>
+
+    <style name="Theme.MediaTest" parent="Base.Theme.MediaTest" />
+
+    <!-- 添加一个启动专用的 Theme -->
+    <style name="Theme.MediaTest.Launcher" parent="Theme.MediaTest">
+        <!-- 核心优化：将 windowBackground 设置为你的启动图或透明/黑色 -->
+        <!-- 如果你有 splash 图片，可以设置 @drawable/splash_background -->
+        <!-- 这里先设置为透明，或者一个固定的颜色，避免白色闪屏 -->
+        <item name="android:windowBackground">@drawable/image5</item> 
+        <!-- 或者使用颜色 -->
+        <!-- <item name="android:windowBackground">@android:color/black</item> -->
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

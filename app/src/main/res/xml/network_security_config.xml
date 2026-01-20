@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <domain-config cleartextTrafficPermitted="true" >
+        <domain includeSubdomains="true">example.com</domain>
+        <domain includeSubdomains="true">172.28.146.193</domain>
+        <domain includeSubdomains="true">106.55.149.142</domain>
+        <domain includeSubdomains="true">172.29.41.219</domain>
+        <domain includeSubdomains="true">172.28.158.226</domain>
+    </domain-config>
+
+</network-security-config>

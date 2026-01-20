@@ -1,4 +1,5 @@
 package com.example.mediatest.ui.page0.adapter;
+
 import android.Manifest;
 import android.app.Activity;
 import android.app.DownloadManager;
@@ -24,48 +25,48 @@ import com.bumptech.glide.Glide;
 import com.example.mediatest.R;
 import com.example.mediatest.network.response.PexelsResponse.PhotoResult;
 import java.util.List;
+
 public class PhotoPagerAdapter extends RecyclerView.Adapter<PhotoPagerAdapter.PhotoViewHolder> {
+
     private List<PhotoResult> photoResultList;
     private long downloadId;
-    /**
-     * 构造函数，接收一个照片数据列表
-     * @param photoResultList 照片数据列表
-     */
+
     public PhotoPagerAdapter(List<PhotoResult> photoResultList) {
         this.photoResultList = photoResultList;
     }
+
     @NonNull
     @Override
     public PhotoViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_fullscreen_photo, parent, false);
         return new PhotoViewHolder(view);
     }
+
     @Override
     public void onBindViewHolder(@NonNull PhotoViewHolder holder, int position) {
         PhotoResult photoResult = photoResultList.get(position);
         Glide.with(holder.imageView.getContext())
                 .load(photoResult.getSrc().getLarge())
                 .into(holder.imageView);
-        Log.d("IMG",photoResult.getSrc().getLarge());
         holder.authorInfo.setText("作者: " + photoResult.getPhotographer());
         holder.authorHomepage.setText("主页: " + photoResult.getPhotographerUrl());
         holder.saveImageText.setOnClickListener(v -> {
             downloadImage(holder.itemView.getContext(), photoResult.getSrc().getLarge());
         });
     }
+
     @Override
     public int getItemCount() {
         return photoResultList.size();
     }
-    /**
-     * ViewHolder类，持有单个图片项的视图组件
-     */
+
     static class PhotoViewHolder extends RecyclerView.ViewHolder {
+
         ImageView imageView;
         TextView authorInfo;
         TextView authorHomepage;
         TextView saveImageText;
-        
+
         public PhotoViewHolder(@NonNull View itemView) {
             super(itemView);
             imageView = itemView.findViewById(R.id.fullscreenImageView);
@@ -74,11 +75,7 @@ public class PhotoPagerAdapter extends RecyclerView.Adapter<PhotoPagerAdapter.Ph
             saveImageText = itemView.findViewById(R.id.saveImageText);
         }
     }
-    /**
-     * 下载图片的方法
-     * @param context 上下文
-     * @param imageUrl 图片的 URL 地址
-     */
+
     private void downloadImage(Context context, String imageUrl) {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions((Activity) context, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 1);
@@ -96,7 +93,6 @@ public class PhotoPagerAdapter extends RecyclerView.Adapter<PhotoPagerAdapter.Ph
                     context.unregisterReceiver(this);
                 }
             };
-            
             context.registerReceiver(onDownloadComplete, new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE), Context.RECEIVER_EXPORTED);
         }
     }

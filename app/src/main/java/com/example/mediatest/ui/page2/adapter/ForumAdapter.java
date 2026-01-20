@@ -1,4 +1,5 @@
 package com.example.mediatest.ui.page2.adapter;
+
 import android.content.Context;
 import android.media.MediaPlayer;
 import android.view.LayoutInflater;
@@ -22,16 +23,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ForumAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+
     private List<ForumItem> itemList;
     private List<String> videoUrlList;
     private Context context;
     private List<String> usernames;
     private List<Integer> avatarResources;
+
     public ForumAdapter(List<ForumItem> itemList, List<String> videoUrlList, Context context) {
         this.itemList = itemList;
         this.videoUrlList = videoUrlList;
         this.context = context;
-        
         usernames = new ArrayList<>();
         usernames.add("科技前沿");
         usernames.add("娱乐达人");
@@ -41,7 +43,6 @@ public class ForumAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         usernames.add("教育资讯");
         usernames.add("旅行探索");
         usernames.add("美食分享");
-        
         avatarResources = new ArrayList<>();
         avatarResources.add(R.drawable.image1);
         avatarResources.add(R.drawable.image2);
@@ -109,30 +110,30 @@ public class ForumAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     public int getItemCount() {
         return itemList.size();
     }
+
     public class VideoViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
+
         public VideoViewHolder(View itemView) {
             super(itemView);
         }
-
         private String videoUrl;
         private boolean isPlaying = false;
         private VideoView videoView;
+
         public void bind(VideoItem videoItem, int position) {
             videoView = itemView.findViewById(R.id.video_view);
-            
             if (!videoUrlList.isEmpty()) {
                 int videoIndex = position % videoUrlList.size();
                 videoUrl = videoUrlList.get(videoIndex);
             }
-            
             int userIndex = position % usernames.size();
             TextView tvUsername = itemView.findViewById(R.id.tv_username);
             ImageView ivAvatar = itemView.findViewById(R.id.iv_avatar);
-            
             tvUsername.setText(usernames.get(userIndex));
             int avatarIndex = position % avatarResources.size();
             ivAvatar.setImageResource(avatarResources.get(avatarIndex));
         }
+
         private void playVideo() {
             if (videoView != null) {
                 videoView.setVideoPath(videoUrl);
@@ -154,6 +155,7 @@ public class ForumAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                 isPlaying = false;
             }
         }
+
         @Override
         public void onClick(View v) {
             if (isPlaying) {
@@ -163,7 +165,9 @@ public class ForumAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             }
         }
     }
+
     public class TextViewHolder extends RecyclerView.ViewHolder {
+
         public TextViewHolder(View itemView) {
             super(itemView);
         }
@@ -174,23 +178,26 @@ public class ForumAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                 int userIndex = position % usernames.size();
                 TextView tvUsername = itemView.findViewById(R.id.tv_username);
                 ImageView ivAvatar = itemView.findViewById(R.id.iv_avatar);
-                
                 tvUsername.setText(usernames.get(userIndex));
                 int avatarIndex = position % avatarResources.size();
                 ivAvatar.setImageResource(avatarResources.get(avatarIndex));
             }
         }
     }
+
     public class ImageViewHolder extends RecyclerView.ViewHolder {
+
         private ImageView imageView1;
         private ImageView imageView2;
         private ImageView imageView3;
+
         public ImageViewHolder(View itemView) {
             super(itemView);
             imageView1 = itemView.findViewById(R.id.iv_image1);
             imageView2 = itemView.findViewById(R.id.iv_image2);
             imageView3 = itemView.findViewById(R.id.iv_image3);
         }
+
         public void bind(ImageItem imageItem) {
             Glide.with(itemView)
                     .load(imageItem.getImageUrl1())
@@ -201,13 +208,11 @@ public class ForumAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             Glide.with(itemView)
                     .load(imageItem.getImageUrl3())
                     .into(imageView3);
-            
             int position = getAdapterPosition();
             if (position != RecyclerView.NO_POSITION) {
                 int userIndex = position % usernames.size();
                 TextView tvUsername = itemView.findViewById(R.id.tv_username);
                 ImageView ivAvatar = itemView.findViewById(R.id.iv_avatar);
-                
                 tvUsername.setText(usernames.get(userIndex));
                 int avatarIndex = position % avatarResources.size();
                 ivAvatar.setImageResource(avatarResources.get(avatarIndex));

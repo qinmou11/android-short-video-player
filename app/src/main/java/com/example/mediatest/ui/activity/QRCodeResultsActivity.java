@@ -1,4 +1,5 @@
 package com.example.mediatest.ui.activity;
+
 import android.annotation.SuppressLint;
 import android.content.ContentResolver;
 import android.content.Intent;
@@ -19,8 +20,11 @@ import com.google.zxing.Result;
 import com.google.zxing.common.HybridBinarizer;
 import com.google.zxing.RGBLuminanceSource;
 import java.io.FileNotFoundException;
+
 public class QRCodeResultsActivity extends AppCompatActivity {
+
     private ImageView backgroundImage;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -36,6 +40,7 @@ public class QRCodeResultsActivity extends AppCompatActivity {
             Toast.makeText(this, "无法加载图片", Toast.LENGTH_SHORT).show();
         }
     }
+
     private Bitmap getBitmapFromUri(Uri uri) {
         try {
             ContentResolver contentResolver = getContentResolver();
@@ -45,7 +50,9 @@ public class QRCodeResultsActivity extends AppCompatActivity {
         }
         return null;
     }
+
     private class DecodeQRCodeTask extends AsyncTask<Bitmap, Void, String> {
+
         @Override
         protected String doInBackground(Bitmap... bitmaps) {
             Bitmap bitmap = bitmaps[0];
@@ -64,6 +71,7 @@ public class QRCodeResultsActivity extends AppCompatActivity {
             }
             return null;
         }
+
         @Override
         protected void onPostExecute(String qrCodeResult) {
             super.onPostExecute(qrCodeResult);

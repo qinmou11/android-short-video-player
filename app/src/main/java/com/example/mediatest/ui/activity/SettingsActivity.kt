@@ -7,7 +7,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Box
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -17,15 +20,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.example.mediatest.MainActivity
 import com.example.mediatest.R
+
 class SettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,8 +36,12 @@ class SettingsActivity : ComponentActivity() {
         }
     }
 }
+
 @Composable
-fun SettingsScreen(onBackPressed: () -> Unit, topBarColor: Int) {
+fun SettingsScreen(
+    onBackPressed: () -> Unit,
+    topBarColor: Int,
+) {
     val context = LocalContext.current
     Scaffold(
         topBar = {
@@ -49,14 +54,17 @@ fun SettingsScreen(onBackPressed: () -> Unit, topBarColor: Int) {
                     }
                 },
                 backgroundColor = Color(topBarColor),
-                elevation = 0.dp
+                elevation = 0.dp,
             )
         },
-        backgroundColor = Color(0xFFF5F5F5)
+        backgroundColor = Color(0xFFF5F5F5),
     ) {
-        Column(modifier = Modifier
-            .fillMaxSize()
-            .padding(it)) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(it),
+        ) {
             Spacer(modifier = Modifier.height(8.dp))
             SettingItem(name = "账号与安全", showArrow = true)
             SettingItem(name = "隐私", showArrow = true)
@@ -71,68 +79,82 @@ fun SettingsScreen(onBackPressed: () -> Unit, topBarColor: Int) {
             SettingItem(name = "帮助与支持", showArrow = true)
             SettingItem(name = "关于", showArrow = true)
             Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp)
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
             ) {
                 Button(
                     onClick = { logoutUser(context) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        backgroundColor = Color(0xFFF5F5F5),
-                        contentColor = Color(0xFFFF4444)
-                    )
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .height(48.dp),
+                    colors =
+                        ButtonDefaults.buttonColors(
+                            backgroundColor = Color(0xFFF5F5F5),
+                            contentColor = Color(0xFFFF4444),
+                        ),
                 ) {
                     Text("退出登录")
                 }
             }
             Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 24.dp)
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 24.dp),
             ) {
                 Text(
                     "版本 8.0.32",
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                        .padding(top = 8.dp),
+                    modifier =
+                        Modifier
+                            .align(Alignment.Center)
+                            .padding(top = 8.dp),
                     color = Color(0xFF999999),
-                    fontSize = MaterialTheme.typography.caption.fontSize
+                    fontSize = MaterialTheme.typography.caption.fontSize,
                 )
             }
         }
     }
 }
+
 @Composable
-fun SettingItem(name: String, showArrow: Boolean = false, isSwitch: Boolean = false, isSwitchChecked: Boolean = false, onClick: () -> Unit = {}) {
+fun SettingItem(
+    name: String,
+    showArrow: Boolean = false,
+    isSwitch: Boolean = false,
+    isSwitchChecked: Boolean = false,
+    onClick: () -> Unit = {},
+) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed = interactionSource.collectIsPressedAsState()
     Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .wrapContentHeight()
-            .padding(horizontal = 16.dp, vertical = 0.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .wrapContentHeight()
+                .padding(horizontal = 16.dp, vertical = 0.dp),
         elevation = 1.dp,
         backgroundColor = if (isPressed.value) Color(0xFFF5F5F5) else Color.White,
-        shape = MaterialTheme.shapes.medium
+        shape = MaterialTheme.shapes.medium,
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable(
-                    interactionSource = interactionSource,
-                    indication = null
-                ) { onClick() }
-                .padding(horizontal = 16.dp, vertical = 16.dp),
-            verticalAlignment = Alignment.CenterVertically
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clickable(
+                        interactionSource = interactionSource,
+                        indication = null,
+                    ) { onClick() }
+                    .padding(horizontal = 16.dp, vertical = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(name, modifier = Modifier.weight(1f), color = Color.Black)
             if (isSwitch) {
                 Switch(
                     checked = isSwitchChecked,
-                    onCheckedChange = null
+                    onCheckedChange = null,
                 )
             } else if (showArrow) {
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Arrow", tint = Color(0xFFCCCCCC))
@@ -140,13 +162,15 @@ fun SettingItem(name: String, showArrow: Boolean = false, isSwitch: Boolean = fa
         }
     }
     Divider(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 16.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp),
         color = Color(0xFFF0F0F0),
-        thickness = 0.8.dp
+        thickness = 0.8.dp,
     )
 }
+
 private fun logoutUser(context: Context) {
     val sharedPreferences = context.getSharedPreferences("MyPrefs", MODE_PRIVATE)
     val editor = sharedPreferences.edit()
@@ -159,6 +183,7 @@ private fun logoutUser(context: Context) {
     context.startActivity(intent)
     (context as? Activity)?.finish()
 }
+
 @Preview(showBackground = true)
 @Composable
 fun PreviewSettingsScreen() {

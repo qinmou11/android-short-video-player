@@ -1,4 +1,5 @@
 package com.example.mediatest.ui.page1;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -25,26 +26,27 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+
 @UnstableApi
 public class MainFragment extends Fragment {
+
     private ViewPager2 videoViewPager;
     private ViewPager2 tabContentViewPager;
     private RecyclerView recyclerViewTabs;
     private List<String> videoUrls;
     private VideoPagerAdapter pagerAdapter;
     private int currentTabIndex = 0;
-    
     private VideoViewModel viewModel;
+
     public static MainFragment newInstance() {
         return new MainFragment();
     }
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fg_main, container, false);
-        
         viewModel = new ViewModelProvider(this).get(VideoViewModel.class);
-        
         viewModel.getVideoUrls().observe(getViewLifecycleOwner(), urls -> {
             if (urls != null && !urls.isEmpty()) {
                 videoUrls = new ArrayList<>(urls);
@@ -53,10 +55,8 @@ public class MainFragment extends Fragment {
                 }
             }
         });
-        
         viewModel.isLoading().observe(getViewLifecycleOwner(), isLoading -> {
         });
-        
         viewModel.getErrorMessage().observe(getViewLifecycleOwner(), error -> {
             if (error != null) {
                 Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
@@ -69,11 +69,9 @@ public class MainFragment extends Fragment {
         List<String> tabNames = Arrays.asList("推荐", "关注", "本地", "商城", "团购", "直播", "热点");
         TabAdapter tabAdapter = new TabAdapter(tabNames, getContext());
         recyclerViewTabs.setAdapter(tabAdapter);
-        
         recyclerViewTabs.post(() -> {
             recyclerViewTabs.scrollToPosition(0);
         });
-        
         tabAdapter.setOnTabClickListener(position -> {
             currentTabIndex = position;
             if (viewModel != null) {
@@ -85,14 +83,11 @@ public class MainFragment extends Fragment {
         });
         videoViewPager = view.findViewById(R.id.videoViewPager);
         videoViewPager.setOrientation(ViewPager2.ORIENTATION_VERTICAL);
-        
         videoViewPager.setUserInputEnabled(true);
         RecyclerView recyclerView = (RecyclerView) videoViewPager.getChildAt(0);
         recyclerView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        
         videoViewPager.setOffscreenPageLimit(1);
         Objects.requireNonNull(recyclerView.getLayoutManager()).setItemPrefetchEnabled(true);
-        
         videoViewPager.setPageTransformer((page, position) -> {
             page.setAlpha(1 - Math.abs(position));
             float scale = 1 - Math.abs(position) * 0.1f;
@@ -105,11 +100,10 @@ public class MainFragment extends Fragment {
         videoViewPager.setAdapter(pagerAdapter);
         videoViewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             private int currentPlayingPosition = -1;
-            
+
             @Override
             public void onPageScrollStateChanged(int state) {
                 super.onPageScrollStateChanged(state);
-                
                 if (state == ViewPager2.SCROLL_STATE_DRAGGING) {
                     pauseAllVideosImmediately();
                 } else if (state == ViewPager2.SCROLL_STATE_IDLE) {
@@ -117,6 +111,7 @@ public class MainFragment extends Fragment {
                     playVideoAtPosition(position);
                 }
             }
+
             @Override
             public void onPageSelected(int position) {
                 super.onPageSelected(position);
@@ -126,46 +121,54 @@ public class MainFragment extends Fragment {
         });
         return view;
     }
+
     private class VideoPagerAdapter extends FragmentStateAdapter {
+
         public VideoPagerAdapter(@NonNull Fragment fragment) {
             super(fragment);
         }
+
         @NonNull
         @Override
         public Fragment createFragment(int position) {
             boolean isFirstVideo = (position == 0);
             VideoFragment fragment = VideoFragment.newInstance(videoUrls.get(position), isFirstVideo);
-            
             fragment.setTabSwipeListener(new VideoFragment.OnTabSwipeListener() {
                 @Override
                 public void onSwipeLeft() {
                     handleTabSwipeLeft();
                 }
+
                 @Override
                 public void onSwipeRight() {
                     handleTabSwipeRight();
                 }
             });
-            
             return fragment;
         }
+
         @Override
         public int getItemCount() {
             return videoUrls.size();
         }
     }
+
     private VideoFragment getCurrentVideoFragment() {
         return (VideoFragment) getChildFragmentManager().findFragmentByTag("f" + videoViewPager.getCurrentItem());
     }
+
     private VideoFragment getVideoFragmentAt(int position) {
         return (VideoFragment) getChildFragmentManager().findFragmentByTag("f" + position);
     }
+
     private void cleanupInvisibleFragments() {
     }
+
     @Override
     public void onDestroyView() {
         super.onDestroyView();
     }
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -181,11 +184,13 @@ public class MainFragment extends Fragment {
             startActivity(intent);
         });
     }
+
     @Override
     public void onPause() {
         super.onPause();
         pauseCurrentVideo();
     }
+
     public void pauseCurrentVideo() {
         int currentItem = videoViewPager.getCurrentItem();
         VideoFragment fragment = getVideoFragmentAt(currentItem);
@@ -193,7 +198,7 @@ public class MainFragment extends Fragment {
             fragment.pauseVideo();
         }
     }
-    
+
     private void pauseAllVideos() {
         for (int i = 0; i < videoUrls.size(); i++) {
             VideoFragment fragment = getVideoFragmentAt(i);
@@ -202,7 +207,7 @@ public class MainFragment extends Fragment {
             }
         }
     }
-    
+
     private void pauseAllVideosImmediately() {
         int currentItem = videoViewPager.getCurrentItem();
         for (int i = 0; i < pagerAdapter.getItemCount(); i++) {
@@ -213,20 +218,19 @@ public class MainFragment extends Fragment {
             }
         }
     }
-    
+
     private void playVideoAtPosition(int position) {
         pauseAllVideosImmediately();
-        
         VideoFragment fragment = getVideoFragmentAt(position);
         if (fragment != null && fragment.isAdded() && fragment.isVisible()) {
             fragment.getView().postDelayed(() -> {
                 if (fragment.isAdded() && fragment.isVisible() && !fragment.isDetached()) {
                     fragment.resumeVideo();
                 }
-            },10);
+            }, 10);
         }
     }
-    
+
     public void handleTabSwipeLeft() {
         List<String> tabNames = Arrays.asList("推荐", "关注", "本地", "商城", "团购", "直播", "热点");
         if (currentTabIndex < tabNames.size() - 1) {
@@ -235,7 +239,7 @@ public class MainFragment extends Fragment {
             Toast.makeText(getContext(), "切换到: " + tabNames.get(currentTabIndex), Toast.LENGTH_SHORT).show();
         }
     }
-    
+
     public void handleTabSwipeRight() {
         List<String> tabNames = Arrays.asList("推荐", "关注", "本地", "商城", "团购", "直播", "热点");
         if (currentTabIndex > 0) {
@@ -244,7 +248,7 @@ public class MainFragment extends Fragment {
             Toast.makeText(getContext(), "切换到: " + tabNames.get(currentTabIndex), Toast.LENGTH_SHORT).show();
         }
     }
-    
+
     private void updateTabSelection(int position) {
         if (recyclerViewTabs != null && recyclerViewTabs.getAdapter() instanceof TabAdapter) {
             ((TabAdapter) recyclerViewTabs.getAdapter()).setSelectedPosition(position);

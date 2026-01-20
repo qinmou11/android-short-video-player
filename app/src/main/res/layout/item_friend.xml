@@ -1,0 +1,30 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:gravity="center">
+
+    <!-- 圆形头像 -->
+    <ImageView
+        android:id="@+id/friend_avatar"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="center"
+        android:src="@drawable/image3"
+        android:scaleType="centerCrop"
+        android:background="@drawable/shape_circle" />
+
+    <!-- 姓名，最多显示5个字 -->
+    <TextView
+        android:id="@+id/friend_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:ellipsize="end"
+        android:maxLength="5"
+        android:maxLines="1"
+        android:text="朋友姓名"
+        android:textAlignment="center"
+        android:textSize="14sp" />
+</LinearLayout>

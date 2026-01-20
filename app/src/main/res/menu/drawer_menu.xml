@@ -1,0 +1,14 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_home" android:title="主页" />
+    <group android:checkableBehavior="single">
+        <item android:id="@+id/nav_item1" android:title="选项1" />
+        <item android:id="@+id/nav_item2" android:title="选项2" />
+        <item android:id="@+id/nav_sub_menu" android:title="更多选项">
+            <menu>
+                <item android:id="@+id/nav_item3" android:title="选项3" />
+                <item android:id="@+id/nav_item4" android:title="选项4" />
+            </menu>
+        </item>
+    </group>
+    <item android:id="@+id/nav_settings" android:title="设置" />
+</menu>

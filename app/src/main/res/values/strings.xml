@@ -1,0 +1,63 @@
+<resources>
+    <string name="app_name">FragmentDemo2</string>
+
+    <string name="hello_world">Hello world!</string>
+    <string name="action_settings">Settings</string>
+
+    <string name="tab_menu_main">主页</string>
+    <string name="tab_menu_publish">动态</string>
+    <string name="tab_menu_pay">消息</string>
+    <string name="tab_menu_home">我的</string>
+    <string name="navigation_drawer_open">test</string>
+    <string name="navigation_drawer_close">testclose</string>
+    <string name="title_activity_splash">SplashActivity</string>
+    <string name="gallery_photo_desc">相册图片</string>
+    <string name="confirm_selection">确认选择</string>
+    <string name="cancel_selection">取消</string>
+    <string name="selected_count">已选择 %d 张</string>
+
+    <!-- 论坛页面模拟数据 -->
+    <string name="forum_search_hint">搜索头条热点、资讯、话题</string>
+    
+    <!-- 科技领域 -->
+    <string name="forum_image_title_1">人工智能技术在医疗领域的应用前景分析</string>
+    <string name="forum_image_title_2">2024年全球经济发展趋势预测</string>
+    <string name="forum_image_title_3">新能源汽车行业技术创新与市场竞争格局</string>
+    <string name="forum_image_title_4">气候变化对全球农业生产的影响及应对策略</string>
+    <string name="forum_image_title_5">数字化转型背景下传统企业的发展路径</string>
+    <string name="forum_image_title_6">元宇宙技术的发展现状与未来趋势</string>
+    <string name="forum_image_title_7">区块链技术在金融领域的创新应用</string>
+    <string name="forum_image_title_8">生物科技的最新突破与伦理考量</string>
+    
+    <!-- 娱乐领域 -->
+    <string name="forum_image_title_9">2024年全球电影市场分析与展望</string>
+    <string name="forum_image_title_10">流媒体平台的竞争格局与内容策略</string>
+    <string name="forum_image_title_11">社交媒体对青少年心理健康的影响</string>
+    <string name="forum_image_title_12">电竞产业的商业化发展与社会认可</string>
+    
+    <!-- 体育领域 -->
+    <string name="forum_image_title_13">2024年巴黎奥运会筹备情况与中国代表团展望</string>
+    <string name="forum_image_title_14">足球产业的全球化发展与商业模式创新</string>
+    <string name="forum_image_title_15">全民健身热潮下的体育产业机遇</string>
+    
+    <!-- 文字内容 -->
+    <string name="forum_text_content_1">随着科技的不断发展，人工智能、大数据、云计算等新兴技术正在深刻改变着我们的生活和工作方式。在这个快速变化的时代，企业需要不断创新和适应，才能在激烈的市场竞争中立于不败之地。本文将探讨数字化转型对传统企业的影响，以及企业如何制定有效的数字化战略，实现可持续发展。</string>
+    <string name="forum_text_content_2">教育是民族振兴、社会进步的重要基石，是功在当代、利在千秋的德政工程。在新时代背景下，我们需要深化教育改革，创新教育方法，提高教育质量，培养更多德智体美劳全面发展的社会主义建设者和接班人。</string>
+    <string name="forum_text_content_3">健康是人类幸福的基础，也是社会发展的重要指标。随着人们生活水平的提高，健康意识不断增强，健康产业迎来了前所未有的发展机遇。本文将分析健康产业的发展现状和趋势，探讨如何推动健康产业高质量发展。</string>
+    <string name="forum_text_content_4">元宇宙作为一个新兴概念，正在吸引越来越多的关注。它不仅仅是一种技术创新，更是一种全新的生活和工作方式。本文将深入探讨元宇宙的技术基础、应用场景以及可能带来的社会变革。</string>
+    <string name="forum_text_content_5">区块链技术的出现，为金融行业带来了革命性的变化。从比特币到智能合约，从去中心化金融到数字身份，区块链正在重塑我们对信任和价值传递的理解。本文将分析区块链技术的最新发展和应用案例。</string>
+    <string name="forum_text_content_6">电影作为一种艺术形式，不仅能够带给我们娱乐，还能够反映社会现实和人类情感。2024年，全球电影市场正在从疫情的影响中恢复，同时也面临着流媒体的挑战。本文将分析全球电影市场的现状和未来发展趋势。</string>
+    
+    <!-- 视频内容 -->
+    <string name="forum_video_title_1">5G技术如何改变我们的生活</string>
+    <string name="forum_video_title_2">探索宇宙的奥秘：最新太空探索成果</string>
+    <string name="forum_video_title_3">科技前沿：量子计算的突破与应用</string>
+    <string name="forum_video_title_4">未来城市：智能交通系统的发展与实践</string>
+    <string name="forum_video_title_5">环境保护：可持续发展的实践与挑战</string>
+    <string name="forum_video_title_6">人工智能如何改变医疗诊断</string>
+    <string name="forum_video_title_7">电动汽车的发展历程与未来展望</string>
+    <string name="forum_video_title_8">数字经济时代的商业模式创新</string>
+    <string name="forum_video_title_9">全球气候变化的影响与应对措施</string>
+    <string name="forum_video_title_10">青少年科技教育的重要性与实践方法</string>
+
+</resources>
