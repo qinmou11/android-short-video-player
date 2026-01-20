@@ -3,10 +3,10 @@ package com.example.mediatest.ui.page2.model
 enum class ContentType {
     TEXT,
     IMAGE,
-    VIDEO
+    VIDEO,
 }
 
 data class ContentData(
     val title: String,
-    val content: String = ""
+    val content: String = "",
 )

@@ -1,8 +1,9 @@
 package com.example.mediatest.ui.model
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
+
 @Parcelize
 data class User(
     val id: Int,
-    val name: String
+    val name: String,
 ) : Parcelable
